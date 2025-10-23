@@ -24,7 +24,14 @@ class Coches extends Component {
             })
         })
     }
+    borrarCoche=(id)=>{
+        let request= "/api/Coches/DeleteCoche/"+id
 
+        axios.delete(this.url+request).then((response)=>{
+            console.log("Borrado")
+            this.getCoches();
+        })
+    }
     componentDidMount() {
         this.getCoches();
     }
@@ -44,6 +51,7 @@ class Coches extends Component {
                             <th>Modelo</th>
                             <th>Conductor</th>
                             <th>Imagen</th>
+                            <th></th>
                             <th></th>
                             <th></th>
                         </tr>
@@ -67,6 +75,11 @@ class Coches extends Component {
                                       <td>
                                           <button>
                                           <NavLink to={"/details/"+coche.idCoche}>Detalles</NavLink>
+                                          </button>
+                                      </td>
+                                      <td>
+                                          <button onClick={()=>{this.borrarCoche(coche.idCoche)}}>
+                                              Delete
                                           </button>
                                       </td>
                                   </tr>)
